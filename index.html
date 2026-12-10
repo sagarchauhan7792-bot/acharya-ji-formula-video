@@ -117,7 +117,7 @@ body{margin:0}
     <input id="searchInput" type="search" placeholder="रोग या उपाय खोजें..." autocomplete="off">
   </div>
 </header>
-
+<div role="note" style="max-width:900px;margin:12px auto 0;padding:10px 14px;color:var(--muted);font-size:.8rem">यह वीडियो सूची है, चिकित्सा सलाह नहीं। वीडियो में किए गए इलाज के दावों की पुष्टि नहीं की गई है। गंभीर बीमारी के इलाज में बदलाव से पहले डॉक्टर से बात करें।</div>
 <main id="app" class="wrap"></main>
 
 <footer><div class="wrap">
@@ -148,7 +148,7 @@ function vcard(v){
   var d=fmtDur(v.dur),meta=[fmtViews(v.views)?fmtViews(v.views)+' व्यूज़':''].filter(Boolean).join(' · ');
   return '<a class="vcard" href="'+v.url+'" target="_blank" rel="noopener">'
     +'<div class="thumb"><div class="ti" style="'+spriteBG(v.id)+'"></div>'
-    +(v.tier==='formula'?'<span class="bformula">फॉर्मूला</span>':'')
+    +(v.tier==='formula'?'<span class="bformula">नुस्खा शीर्षक</span>':'')
     +'<div class="play"><span>&#9658;</span></div>'
     +(d?'<span class="dur">'+d+'</span>':'')
     +'</div><div class="vbody"><div class="vtitle">'+esc(v.title)+'</div>'
@@ -182,7 +182,7 @@ var tmr;
 function renderList(getList,title){
   var list=applyFS(getList());
   var h='<div class="filters"><button class="pill" data-f="all" aria-pressed="'+(state.filter==='all')+'">सभी</button>'
-    +'<button class="pill" data-f="formula" aria-pressed="'+(state.filter==='formula')+'">सिर्फ़ फॉर्मूला</button>'
+    +'<button class="pill" data-f="formula" aria-pressed="'+(state.filter==='formula')+'">नुस्खा शीर्षक</button>'
     +'<span class="count">'+list.length+' वीडियो</span></div>';
   h+='<div class="vgrid">'+(list.length?list.map(vcard).join(''):'<div class="empty">कोई वीडियो नहीं मिला।</div>')+'</div>';
   app.innerHTML=h;
