@@ -1,0 +1,37 @@
+name: Build reviewed video archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Category to build; test downloads one video only"
+        required: true
+        type: choice
+        options:
+          - test
+          - liver
+          - cancer
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install video downloader
+        run: python -m pip install -U yt-dlp
+      - name: Download channel videos and build archive
+        env:
+          ARCHIVE_CATEGORY: ${{ inputs.category }}
+        run: python runner_archive.py "${{ inputs.category }}"
+      - name: Upload release asset
+        if: inputs.category != 'test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v2026-12-11-reviewed "archive/output/${{ inputs.category }}-reviewed-videos.zip" --clobber

@@ -9,6 +9,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -23,7 +24,11 @@ review = json.loads((ROOT / "reviewed_formulas.json").read_text(encoding="utf-8"
 manifest = {video["id"]: video for video in json.loads((ARCHIVE / "manifest.json").read_text(encoding="utf-8"))}
 groups = defaultdict(list)
 for vid, evidence in review["videos"].items():
+    if vid not in manifest:
+        continue
     video = manifest[vid]
+    if os.getenv("ARCHIVE_CATEGORY") and video["category"] != os.getenv("ARCHIVE_CATEGORY"):
+        continue
     path = ARCHIVE / "videos" / video["category"] / f"{vid}.mp4"
     if not path.exists():
         raise FileNotFoundError(path)
