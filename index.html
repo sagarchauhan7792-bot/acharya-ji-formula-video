@@ -68,8 +68,7 @@ body.home-view .topic{aspect-ratio:auto;min-height:0;display:flex;flex-direction
 body.home-view .topic:first-child{grid-column:1/-1;flex-direction:row}
 body.home-view .topic .portrait{position:relative;display:block;width:100%;flex:1;min-height:0;overflow:hidden;background:#26302a}
 body.home-view .topic:first-child .portrait{width:45%;height:100%;flex:none}
-body.home-view .topic .ti{background-size:auto 190%;background-position:left 30%;filter:saturate(.78)}
-body.home-view .topic[data-key="diabetes"] .ti{background-position:right 30%}
+body.home-view .topic .ti{background-size:cover;background-position:center 30%}
 body.home-view .topic::after{display:none}
 body.home-view .topic .cap{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;padding:8px 11px;color:var(--fg)}
 body.home-view .topic:first-child .cap{flex:1;padding:0 18px}
@@ -83,7 +82,7 @@ body.home-view .btitle b{font-family:var(--font-body);font-weight:650;font-size:
 @media (min-width:620px){
   body.home-view #app{max-width:900px;min-height:calc(100dvh - 58px)}
   body.home-view .topics{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(200px,1fr));gap:12px}
-  body.home-view .topic .ti{background-size:auto 155%}
+  body.home-view .topic .ti{background-size:cover}
 }
 
 /* filter pills */
@@ -176,7 +175,7 @@ function renderHome(){
   var h='<div class="topics" aria-label="Choose a topic">';
   CAT.categories.forEach(function(c){
     var m=META[c.key]||{hi:c.key,c:'#888'};
-    h+='<button class="topic" data-key="'+c.key+'" aria-label="'+m.en+' videos"><span class="portrait"><span class="ti" style="background-image:url(topics/'+c.key+'.jpg)"></span></span>'
+    h+='<button class="topic" data-key="'+c.key+'" aria-label="'+m.en+' videos"><span class="portrait"><span class="ti" style="background-image:url(topics/'+c.key+'.webp)"></span></span>'
       +'<span class="cap"><span class="nm">'+m.en+'</span></span></button>';
   });
   h+='</div>';
