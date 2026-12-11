@@ -61,6 +61,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 .topic .cap .nm{display:block;font-family:var(--font-display);font-size:clamp(1rem,4.5vw,1.25rem);line-height:1.05;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .topic .cap .ct{display:block;font-size:.72rem;opacity:.95;margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .topic .dot{position:absolute;top:10px;left:10px;z-index:2;width:12px;height:12px;border-radius:999px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+body.home-view .health-note,body.home-view footer,body.home-view header .iconbtn{display:none}
+body.home-view #app{max-width:620px;padding-top:12px}
+body.home-view .topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.home-view .topic{aspect-ratio:4/3}
+body.home-view .topic .ti{background-size:cover;background-position:center}
+body.home-view .topic .cap{padding:12px}
+body.home-view .topic .cap .nm{font-size:clamp(1.15rem,5vw,1.55rem)}
 
 /* filter pills */
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 2px 12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:20;background:var(--bg);padding-block:7px}
@@ -165,15 +172,12 @@ function applyFS(list){
 }
 
 function renderHome(){
-  backBtn.style.display='none';topTitle.textContent='आचार्य मनीष जी';topSub.textContent='घरेलू उपाय व फॉर्मूला';
-  var uniq=CAT.unique||0;
-  var h='<section class="intro"><h1>रोग चुनिए</h1></section>';
-  h+='<div class="secttl"><h2>रोग श्रेणियाँ</h2><small>'+uniq+' वीडियो</small></div><div class="topics">';
+  backBtn.style.display='none';topTitle.textContent='आचार्य मनीष जी';topSub.textContent='';
+  var h='<div class="topics" aria-label="रोग चुनें">';
   CAT.categories.forEach(function(c){
-    var m=META[c.key]||{hi:c.key,c:'#888'};var rep=c.videos[0];
-    h+='<button class="topic" data-key="'+c.key+'"><div class="ti" style="'+spriteBG(rep.id)+'"></div>'
-      +'<span class="dot" style="background:'+m.c+'"></span>'
-      +'<span class="cap"><span class="nm">'+m.hi+'</span><span class="ct">'+c.count+' वीडियो'+(c.formula_count?' · '+c.formula_count+' फॉर्मूला':'')+'</span></span></button>';
+    var m=META[c.key]||{hi:c.key,c:'#888'};
+    h+='<button class="topic" data-key="'+c.key+'" aria-label="'+m.hi+' के वीडियो"><div class="ti" style="background-image:url(topics/'+c.key+'.jpg)"></div>'
+      +'<span class="cap"><span class="nm">'+m.hi+'</span></span></button>';
   });
   h+='</div>';
   app.innerHTML=h;
@@ -217,7 +221,7 @@ searchInput.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout
 backBtn.addEventListener('click',function(){state.q='';hideSearch();location.hash='#home';});
 
 function route(){
-  var hsh=location.hash.replace('#','');window.scrollTo(0,0);
+  var hsh=location.hash.replace('#','');document.body.classList.toggle('home-view',hsh.indexOf('cat-')!==0&&hsh!=='search');window.scrollTo(0,0);
   if(hsh.indexOf('cat-')===0){renderCategory(hsh.slice(4));}
   else if(hsh==='search'){renderSearch();}
   else{state.q='';hideSearch();renderHome();}
