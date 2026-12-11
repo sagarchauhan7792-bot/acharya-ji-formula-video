@@ -106,21 +106,9 @@ html = html.replace(
     "जिनके शीर्षक में घरेलू नुस्खा या रेसिपी साफ़ लिखी है, उन्हें अलग टैग दिया गया है।",
     "जिन वीडियो के हिंदी कैप्शन में नुस्खा मिला, उन्हें अलग टैग दिया गया है। यह उपचार की पुष्टि नहीं है।",
 )
-html = re.sub(
-    r'<div role="note".*?</div>\s*<main',
-    '<div role="note" class="health-note"><strong>स्वास्थ्य सूचना:</strong> ये वीडियो उपचार के दावे करते हैं; उनकी चिकित्सकीय पुष्टि नहीं हुई है। कैंसर, किडनी, लिवर या हृदय रोग का इलाज, दवा या जाँच इन्हें देखकर न बदलें। आपात स्थिति में तुरंत स्थानीय आपात सेवा लें। <a href="https://www.cancer.gov/about-cancer/treatment/cam/diets-supplements" target="_blank" rel="noopener">कैंसर के बारे में NCI</a> · <a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right" target="_blank" rel="noopener">किडनी के बारे में NIDDK</a></div>\n<main',
-    html, count=1, flags=re.S,
-)
-if ".health-note{" not in html:
-    html = html.replace("</style>", ".health-note{max-width:900px;margin:12px auto 0;padding:12px 14px;background:#fff7e8;border:1px solid #f1d59f;border-radius:10px;color:#453724;font-size:.82rem;line-height:1.55}.health-note a{color:#624c1d;text-decoration:underline}\n</style>", 1)
 if "टैग कैप्शन की मानवीय जाँच पर आधारित है" not in html:
     html = html.replace("वीडियो मूल चैनल पर चलते हैं।", "वीडियो मूल चैनल पर चलते हैं। 'वीडियो में नुस्खा' टैग कैप्शन की मानवीय जाँच पर आधारित है, प्रभाव या सुरक्षा की पुष्टि नहीं।")
 html = html.replace("(v.tier==='formula'?'<span class=\"bformula\">वीडियो में नुस्खा</span>':'')", "(v.tier==='formula'?'<span class=\"bformula\">वीडियो में नुस्खा</span>':'')")
-if "v.recipe_kind?" not in html:
-    html = html.replace(
-        "+'<div class=\"vmeta\">'+esc(meta)+'</div></div></a>';",
-        "+(v.recipe_kind?'<div class=\"vmeta\">वीडियो में: '+esc(v.recipe_kind)+' · समय '+fmtDur(v.evidence_sec)+'</div>':'')\n    +'<div class=\"vmeta\">'+esc(meta)+'</div></div></a>';",
-    )
 dash_html = dash_html.replace("शीर्षक के आधार पर छाँटे गए विषय वीडियो और स्पष्ट रेसिपी शीर्षकों का सार।", "विषय वीडियो और हिंदी कैप्शन में मिले नुस्खों का सार; चिकित्सकीय दावों की पुष्टि नहीं।")
 
 CATALOG.write_text(html, encoding="utf-8")
