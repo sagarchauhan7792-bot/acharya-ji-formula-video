@@ -62,12 +62,27 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 .topic .cap .ct{display:block;font-size:.72rem;opacity:.95;margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .topic .dot{position:absolute;top:10px;left:10px;z-index:2;width:12px;height:12px;border-radius:999px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 body.home-view .health-note,body.home-view footer,body.home-view header .iconbtn{display:none}
-body.home-view #app{max-width:620px;padding-top:12px}
-body.home-view .topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-body.home-view .topic{aspect-ratio:4/3}
-body.home-view .topic .ti{background-size:cover;background-position:center}
-body.home-view .topic .cap{padding:12px}
-body.home-view .topic .cap .nm{font-size:clamp(1.15rem,5vw,1.55rem)}
+body.home-view #app{max-width:620px;min-height:calc(100dvh - 53px - env(safe-area-inset-top,0px));padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex}
+body.home-view .topics{width:100%;flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(96px,1fr));gap:9px;padding:0}
+body.home-view .topic{aspect-ratio:auto;min-height:0;display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;box-shadow:none;background:var(--surface);color:var(--fg)}
+body.home-view .topic .portrait{position:relative;width:42%;height:100%;flex:none;overflow:hidden;background:var(--surface)}
+body.home-view .topic .ti{background-size:auto 210%;background-position:left center;filter:saturate(.7) contrast(1.05)}
+body.home-view .topic .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 73%,var(--surface) 100%)}
+body.home-view .topic[data-key="diabetes"] .ti{background-position:right center}
+body.home-view .topic::after{display:none}
+body.home-view .topic .cap{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0;padding:0 17px;color:var(--fg)}
+body.home-view .topic .cap .nm{font-family:var(--font-body);font-weight:650;font-size:clamp(1.5rem,7vw,2rem);line-height:1.1;letter-spacing:-.025em;text-shadow:none}
+body.home-view .topic .cap::after{content:"›";color:#75867b;font-family:Arial,sans-serif;font-size:2rem;font-weight:300;line-height:1}
+body.home-view .topic:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body.home-view header{background:var(--surface);backdrop-filter:none}
+body.home-view .hbar{padding-block:13px}
+body.home-view .btitle b{font-family:var(--font-body);font-weight:650;font-size:1.05rem;letter-spacing:-.02em}
+@media (min-width:620px){
+  body.home-view #app{max-width:900px;min-height:calc(100dvh - 58px)}
+  body.home-view .topics{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(170px,1fr));gap:12px}
+  body.home-view .topic .ti{background-size:cover}
+  body.home-view .topic:last-child{grid-column:1/-1}
+}
 
 /* filter pills */
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 2px 12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:20;background:var(--bg);padding-block:7px}
@@ -112,7 +127,6 @@ body{margin:0}
 <header>
   <div class="wrap hbar">
     <button class="iconbtn back" id="backBtn" aria-label="वापस">&#8592;</button>
-    <span class="leaf" id="leaf">&#127807;</span>
     <span class="btitle"><b id="topTitle">आचार्य मनीष जी</b><span id="topSub">घरेलू उपाय व फॉर्मूला</span></span>
   </div>
 </header>
@@ -160,7 +174,7 @@ function renderHome(){
   var h='<div class="topics" aria-label="रोग चुनें">';
   CAT.categories.forEach(function(c){
     var m=META[c.key]||{hi:c.key,c:'#888'};
-    h+='<button class="topic" data-key="'+c.key+'" aria-label="'+m.hi+' के वीडियो"><div class="ti" style="background-image:url(topics/'+c.key+'.jpg)"></div>'
+    h+='<button class="topic" data-key="'+c.key+'" aria-label="'+m.hi+' के वीडियो"><span class="portrait"><span class="ti" style="background-image:url(topics/'+c.key+'.jpg)"></span></span>'
       +'<span class="cap"><span class="nm">'+m.hi+'</span></span></button>';
   });
   h+='</div>';
