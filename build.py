@@ -118,6 +118,10 @@ dashboard = {
 catalog_html = (SOURCE / "index.html").read_text(encoding="utf-8")
 catalog_html = replace_json_tag(catalog_html, "catalog-data", catalog)
 catalog_html = catalog_html.replace(
+    "if(i==null)return'background-color:var(--surface-2)'",
+    "if(i==null)return \"background-image:url('https://i.ytimg.com/vi/\"+encodeURIComponent(id)+\"/hqdefault.jpg');background-size:cover;background-position:center\"",
+)
+catalog_html = catalog_html.replace(
     '<button class="iconbtn" id="searchBtn"',
     '<a class="iconbtn" href="dashboard/" aria-label="आँकड़ों का डैशबोर्ड" title="डैशबोर्ड">📊</a>\n    <button class="iconbtn" id="searchBtn"',
     1,
