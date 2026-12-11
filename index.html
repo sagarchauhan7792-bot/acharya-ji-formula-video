@@ -39,7 +39,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 .social-panel a:hover,.social-panel a:focus-visible{background:var(--surface-2)}
 .leaf{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff;flex:none;font-size:17px}
 .btitle{min-width:0;flex:1}
-.btitle b{font-family:var(--font-display);font-weight:500;font-size:1rem;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btitle b{font-family:var(--font-body);font-weight:650;font-size:1rem;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btitle span{display:none}
 .iconbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer;flex:none}
 .iconbtn:active{transform:scale(.94)}
@@ -76,8 +76,7 @@ body.home-view .topic{aspect-ratio:auto;min-height:0;display:flex;flex-direction
 body.home-view .topic:first-child{grid-column:1/-1;flex-direction:row}
 body.home-view .topic .portrait{position:relative;display:grid;place-items:center;width:100%;flex:1;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--topic) 15%,var(--surface))}
 body.home-view .topic:first-child .portrait{width:45%;height:100%;flex:none}
-body.home-view .topic .disease-icon{width:82px;height:82px;color:var(--topic)}
-body.home-view .topic:first-child .disease-icon{width:105px;height:105px}
+body.home-view .topic .organ-photo{width:100%;height:100%;object-fit:cover;display:block}
 body.home-view .topic::after{display:none}
 body.home-view .topic .cap{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;padding:8px 11px;color:var(--fg)}
 body.home-view .topic:first-child .cap{flex:1;padding:0 18px}
@@ -91,21 +90,26 @@ body.home-view .btitle b{font-family:var(--font-body);font-weight:650;font-size:
 @media (min-width:620px){
   body.home-view #app{max-width:900px;min-height:calc(100dvh - 58px)}
   body.home-view .topics{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(200px,1fr));gap:12px}
-  body.home-view .topic .disease-icon{width:110px;height:110px}
 }
 .disease-icon{display:grid;place-items:center;width:54px;height:54px;color:var(--topic)}
 .disease-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .category-hero{display:flex;align-items:center;gap:13px;padding:17px 2px 14px;border-bottom:1px solid var(--line)}
 .category-hero .disease-icon{width:50px;height:50px;padding:9px;border-radius:14px;background:color-mix(in srgb,var(--topic) 14%,var(--surface))}
 .category-hero h1{font-family:var(--font-body);font-size:1.45rem;font-weight:750;letter-spacing:-.03em}
+.category-hero .organ-photo{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+body.category-view .social-menu{display:none}
+.social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:3px 0 13px}
+.social-links a{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);text-align:center;text-decoration:none;font-size:.82rem;font-weight:700}
+.social-links a:hover,.social-links a:focus-visible{border-color:var(--accent);color:var(--accent)}
 .category-view .filters{top:calc(env(safe-area-inset-top,0px) + 54px);margin:0 -14px 12px;padding:10px 14px;background:var(--bg)}
 .category-view .pill{font-size:.82rem;font-weight:650;padding:8px 13px}
-.category-view .vgrid{gap:15px 11px}
+.category-view .vgrid{grid-template-columns:1fr;gap:20px}
 .category-view .vcard{border:0;border-radius:0;box-shadow:none;background:transparent}
-.category-view .thumb{border-radius:11px;overflow:hidden}
-.category-view .vbody{padding:7px 1px 2px}
-.category-view .vtitle{font-size:.85rem;font-weight:650;line-height:1.35;-webkit-line-clamp:2}
+.category-view .thumb{border-radius:13px;overflow:hidden}
+.category-view .vbody{padding:9px 2px 2px}
+.category-view .vtitle{font-size:1rem;font-weight:650;line-height:1.36;-webkit-line-clamp:2}
 .category-view .bformula{position:static;align-self:flex-start;margin-top:5px;border-radius:5px;font-size:.65rem;padding:2px 6px;background:color-mix(in srgb,var(--formula) 17%,var(--surface));color:var(--formula)}
+@media (min-width:640px){.category-view .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* filter pills */
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 2px 12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:20;background:var(--bg);padding-block:7px}
@@ -212,7 +216,7 @@ function renderHome(){
   var h='<div class="topics" aria-label="Choose a topic">';
   CAT.categories.forEach(function(c){
     var m=META[c.key]||{hi:c.key,c:'#888'};
-    h+='<button class="topic" data-key="'+c.key+'" style="--topic:'+m.c+'" aria-label="'+m.en+' videos"><span class="portrait">'+diseaseIcon(c.key)+'</span>'
+    h+='<button class="topic" data-key="'+c.key+'" style="--topic:'+m.c+'" aria-label="'+m.en+' videos"><span class="portrait"><img class="organ-photo" src="topics/'+c.key+'-organ.webp" alt=""></span>'
       +'<span class="cap"><span class="nm">'+m.en+'</span></span></button>';
   });
   h+='</div>';
@@ -223,7 +227,12 @@ function renderHome(){
 
 function renderList(getList,title,key){
   var list=applyFS(getList());
-  var h='<section class="category-hero" style="--topic:'+META[key].c+'">'+diseaseIcon(key)+'<h1>'+title+'</h1></section>';
+  var h='<section class="category-hero"><img class="organ-photo" src="topics/'+key+'-organ.webp" alt=""><h1>'+title+'</h1></section>';
+  h+='<nav class="social-links" aria-label="Acharya Manish Ji social links">'
+    +'<a href="https://www.youtube.com/@acharyamanishji" target="_blank" rel="noopener">YouTube ↗</a>'
+    +'<a href="https://www.instagram.com/acharyamanishji/" target="_blank" rel="noopener">Instagram ↗</a>'
+    +'<a href="https://www.facebook.com/GuruManishAyurveda/" target="_blank" rel="noopener">Facebook ↗</a>'
+    +'<a href="https://acharyamanish.com/" target="_blank" rel="noopener">Website ↗</a></nav>';
   h+='<div class="filters"><button class="pill" data-f="all" aria-pressed="'+(state.filter==='all')+'">All videos</button>'
     +'<button class="pill" data-f="formula" aria-pressed="'+(state.filter==='formula')+'">Remedies</button>'
     +'</div>';
