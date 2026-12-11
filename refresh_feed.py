@@ -124,7 +124,8 @@ def main():
             category["videos"].append({
                 "id": vid, "title": entry["title"], "dur": 0,
                 "views": entry["views"], "ts": entry["ts"],
-                "tier": "formula" if RECIPE.search(entry["title"]) else "treatment",
+                "tier": "treatment",
+                "title_candidate": bool(RECIPE.search(entry["title"])),
                 "url": f"https://www.youtube.com/watch?v={vid}",
                 "desc_available": bool(entry["desc"]),
             })
