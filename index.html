@@ -29,6 +29,14 @@ h1,h2{margin:0;font-family:var(--font-display);font-weight:500}
 /* top bar */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 27%;flex:none;border:1px solid var(--line)}
+.social-menu{position:relative;margin-left:auto;flex:none}
+.social-menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700}
+.social-menu summary::-webkit-details-marker{display:none}
+.social-menu[open] summary{border-color:var(--accent);color:var(--accent)}
+.social-panel{position:absolute;right:0;top:calc(100% + 9px);width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow);display:grid;z-index:70}
+.social-panel a{display:block;padding:10px 11px;color:var(--fg);font-size:.9rem;font-weight:600;text-decoration:none;border-radius:8px}
+.social-panel a:hover,.social-panel a:focus-visible{background:var(--surface-2)}
 .leaf{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff;flex:none;font-size:17px}
 .btitle{min-width:0;flex:1}
 .btitle b{font-family:var(--font-display);font-weight:500;font-size:1rem;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -66,9 +74,10 @@ body.home-view #app{max-width:620px;min-height:calc(100dvh - 53px - env(safe-are
 body.home-view .topics{width:100%;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(145px,1fr));gap:10px;padding:0}
 body.home-view .topic{aspect-ratio:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px rgba(20,40,30,.07);background:var(--surface);color:var(--fg)}
 body.home-view .topic:first-child{grid-column:1/-1;flex-direction:row}
-body.home-view .topic .portrait{position:relative;display:block;width:100%;flex:1;min-height:0;overflow:hidden;background:#26302a}
+body.home-view .topic .portrait{position:relative;display:grid;place-items:center;width:100%;flex:1;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--topic) 15%,var(--surface))}
 body.home-view .topic:first-child .portrait{width:45%;height:100%;flex:none}
-body.home-view .topic .ti{background-size:cover;background-position:center 30%}
+body.home-view .topic .disease-icon{width:82px;height:82px;color:var(--topic)}
+body.home-view .topic:first-child .disease-icon{width:105px;height:105px}
 body.home-view .topic::after{display:none}
 body.home-view .topic .cap{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;padding:8px 11px;color:var(--fg)}
 body.home-view .topic:first-child .cap{flex:1;padding:0 18px}
@@ -82,8 +91,21 @@ body.home-view .btitle b{font-family:var(--font-body);font-weight:650;font-size:
 @media (min-width:620px){
   body.home-view #app{max-width:900px;min-height:calc(100dvh - 58px)}
   body.home-view .topics{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(200px,1fr));gap:12px}
-  body.home-view .topic .ti{background-size:cover}
+  body.home-view .topic .disease-icon{width:110px;height:110px}
 }
+.disease-icon{display:grid;place-items:center;width:54px;height:54px;color:var(--topic)}
+.disease-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.category-hero{display:flex;align-items:center;gap:13px;padding:17px 2px 14px;border-bottom:1px solid var(--line)}
+.category-hero .disease-icon{width:50px;height:50px;padding:9px;border-radius:14px;background:color-mix(in srgb,var(--topic) 14%,var(--surface))}
+.category-hero h1{font-family:var(--font-body);font-size:1.45rem;font-weight:750;letter-spacing:-.03em}
+.category-view .filters{top:calc(env(safe-area-inset-top,0px) + 54px);margin:0 -14px 12px;padding:10px 14px;background:var(--bg)}
+.category-view .pill{font-size:.82rem;font-weight:650;padding:8px 13px}
+.category-view .vgrid{gap:15px 11px}
+.category-view .vcard{border:0;border-radius:0;box-shadow:none;background:transparent}
+.category-view .thumb{border-radius:11px;overflow:hidden}
+.category-view .vbody{padding:7px 1px 2px}
+.category-view .vtitle{font-size:.85rem;font-weight:650;line-height:1.35;-webkit-line-clamp:2}
+.category-view .bformula{position:static;align-self:flex-start;margin-top:5px;border-radius:5px;font-size:.65rem;padding:2px 6px;background:color-mix(in srgb,var(--formula) 17%,var(--surface));color:var(--formula)}
 
 /* filter pills */
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 2px 12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:20;background:var(--bg);padding-block:7px}
@@ -128,7 +150,14 @@ body{margin:0}
 <header>
   <div class="wrap hbar">
     <button class="iconbtn back" id="backBtn" aria-label="Back to topics">&#8592;</button>
+    <img class="brand-avatar" src="brand-acharya.webp" alt="Acharya Manish Ji">
     <span class="btitle"><b id="topTitle">Acharya Manish Ji</b><span id="topSub"></span></span>
+    <details class="social-menu"><summary>Follow</summary><nav class="social-panel" aria-label="Official links">
+      <a href="https://www.youtube.com/@acharyamanishji" target="_blank" rel="noopener">YouTube ↗</a>
+      <a href="https://www.instagram.com/acharyamanishji/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.facebook.com/GuruManishAyurveda/" target="_blank" rel="noopener">Facebook ↗</a>
+      <a href="https://acharyamanish.com/" target="_blank" rel="noopener">Website ↗</a>
+    </nav></details>
   </div>
 </header>
 <main id="app" class="wrap"></main>
@@ -146,6 +175,14 @@ body{margin:0}
 var CAT=JSON.parse(document.getElementById('catalog-data').textContent);
 var SM=JSON.parse(document.getElementById('sprite-meta').textContent);
 var META={kidney:{hi:'किडनी',en:'Kidney',c:'#2b8a84'},liver:{hi:'लिवर',en:'Liver',c:'#b4752e'},cancer:{hi:'कैंसर',en:'Cancer',c:'#b0425e'},diabetes:{hi:'डायबिटीज़',en:'Diabetes',c:'#3a7d46'},heart:{hi:'हार्ट',en:'Heart',c:'#c0414f'}};
+var ICON={
+  kidney:'<path d="M10 4C5 3 3 7 4 12c1 4 4 8 7 8 2 0 3-2 3-4 0-3-2-4-3-6-1-2-1-4-1-6Z"/><path d="M38 4c5-1 7 3 6 8-1 4-4 8-7 8-2 0-3-2-3-4 0-3 2-4 3-6 1-2 1-4 1-6Z"/><path d="M14 17c4 0 6 3 6 8v17m14-25c-4 0-6 3-6 8v17"/>',
+  liver:'<path d="M5 18c7-2 14-6 25-5 6 0 11 2 14 6-2 6-6 10-12 11l-5 7c-2 3-6 4-9 2l-3-9C9 29 6 25 5 18Z"/><path d="M16 21c7-1 14-2 22 1"/>',
+  cancer:'<path d="M24 5c-5 0-8 3-8 8 0 8 7 17 17 31l5-3C30 29 23 20 22 14c-1-3 0-5 2-5s3 2 2 5c-1 6-8 15-16 27l5 3C25 30 32 21 32 13c0-5-3-8-8-8Z"/>',
+  diabetes:'<path d="M24 4C18 13 10 21 10 29a14 14 0 0 0 28 0C38 21 30 13 24 4Z"/><path d="M18 31c1 3 3 5 6 5"/>',
+  heart:'<path d="M24 42 7 25C-2 16 10 3 20 13l4 4 4-4C38 3 50 16 41 25L24 42Z"/>'
+};
+function diseaseIcon(key){return '<span class="disease-icon" aria-hidden="true"><svg viewBox="0 0 48 48">'+(ICON[key]||ICON.heart)+'</svg></span>';}
 var byKey={};CAT.categories.forEach(function(c){byKey[c.key]=c;});
 var app=document.getElementById('app'),backBtn=document.getElementById('backBtn'),
     topTitle=document.getElementById('topTitle'),topSub=document.getElementById('topSub');
@@ -160,9 +197,9 @@ function thumbBG(v){return v.tier==='formula'?"background-image:url('review-thum
 function vcard(v){
   return '<a class="vcard" href="'+v.url+'" target="_blank" rel="noopener">'
     +'<div class="thumb"><div class="ti" style="'+thumbBG(v)+'"></div>'
-    +(v.tier==='formula'?'<span class="bformula">Remedy in video</span>':'')
     +'<div class="play"><span>&#9658;</span></div>'
-    +'</div><div class="vbody"><div class="vtitle">'+esc(v.title)+'</div></div></a>';
+    +'</div><div class="vbody"><div class="vtitle">'+esc(v.title)+'</div>'
+    +(v.tier==='formula'?'<span class="bformula">Remedy in video</span>':'')+'</div></a>';
 }
 function applyFS(list){
   var out=list;
@@ -175,7 +212,7 @@ function renderHome(){
   var h='<div class="topics" aria-label="Choose a topic">';
   CAT.categories.forEach(function(c){
     var m=META[c.key]||{hi:c.key,c:'#888'};
-    h+='<button class="topic" data-key="'+c.key+'" aria-label="'+m.en+' videos"><span class="portrait"><span class="ti" style="background-image:url(topics/'+c.key+'.webp)"></span></span>'
+    h+='<button class="topic" data-key="'+c.key+'" style="--topic:'+m.c+'" aria-label="'+m.en+' videos"><span class="portrait">'+diseaseIcon(c.key)+'</span>'
       +'<span class="cap"><span class="nm">'+m.en+'</span></span></button>';
   });
   h+='</div>';
@@ -184,27 +221,28 @@ function renderHome(){
   document.title='Acharya Manish Ji | Video Library';
 }
 
-function renderList(getList,title){
+function renderList(getList,title,key){
   var list=applyFS(getList());
-  var h='<div class="filters"><button class="pill" data-f="all" aria-pressed="'+(state.filter==='all')+'">All videos</button>'
+  var h='<section class="category-hero" style="--topic:'+META[key].c+'">'+diseaseIcon(key)+'<h1>'+title+'</h1></section>';
+  h+='<div class="filters"><button class="pill" data-f="all" aria-pressed="'+(state.filter==='all')+'">All videos</button>'
     +'<button class="pill" data-f="formula" aria-pressed="'+(state.filter==='formula')+'">Remedies</button>'
     +'</div>';
   h+='<div class="vgrid">'+(list.length?list.map(vcard).join(''):'<div class="empty">No videos found.</div>')+'</div>';
   app.innerHTML=h;
-  app.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){state.filter=b.getAttribute('data-f');renderList(getList,title);});});
+  app.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){state.filter=b.getAttribute('data-f');renderList(getList,title,key);});});
 }
 
 function renderCategory(key){
   var c=byKey[key];if(!c){location.hash='#home';return;}
   var m=META[key]||{hi:key,c:'#888'};
-  backBtn.style.display='grid';topTitle.textContent=m.en;topSub.textContent='';
-  renderList(function(){return c.videos;},m.en);
+  backBtn.style.display='grid';topTitle.textContent='Acharya Manish Ji';topSub.textContent='';
+  renderList(function(){return c.videos;},m.en,key);
   document.title=m.en+' | Acharya Manish Ji';
 }
 backBtn.addEventListener('click',function(){location.hash='#home';});
 
 function route(){
-  var hsh=location.hash.replace('#','');document.body.classList.toggle('home-view',hsh.indexOf('cat-')!==0);window.scrollTo(0,0);
+  var hsh=location.hash.replace('#','');document.body.classList.toggle('home-view',hsh.indexOf('cat-')!==0);document.body.classList.toggle('category-view',hsh.indexOf('cat-')===0);window.scrollTo(0,0);
   if(hsh.indexOf('cat-')===0){renderCategory(hsh.slice(4));}
   else{renderHome();}
 }
