@@ -70,19 +70,23 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 .topic .cap .ct{display:block;font-size:.72rem;opacity:.95;margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .topic .dot{position:absolute;top:10px;left:10px;z-index:2;width:12px;height:12px;border-radius:999px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 body.home-view .health-note,body.home-view footer,body.home-view header .iconbtn{display:none}
-body.home-view #app{max-width:620px;min-height:calc(100dvh - 53px - env(safe-area-inset-top,0px));padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex}
-body.home-view .topics{width:100%;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(145px,1fr));gap:10px;padding:0}
+body.home-view #app{max-width:620px;min-height:calc(100dvh - 53px - env(safe-area-inset-top,0px));padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));display:flex}
+body.home-view .topics{width:100%;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(145px,1fr));gap:8px;padding:0}
 body.home-view .topic{aspect-ratio:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px rgba(20,40,30,.07);background:var(--surface);color:var(--fg)}
 body.home-view .topic:first-child{grid-column:1/-1;flex-direction:row}
 body.home-view .topic .portrait{position:relative;display:grid;place-items:center;width:100%;flex:1;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--topic) 15%,var(--surface))}
 body.home-view .topic:first-child .portrait{width:45%;height:100%;flex:none}
 body.home-view .topic .organ-photo{width:100%;height:100%;object-fit:cover;display:block}
+body.home-view .topic .acharya-photo{position:absolute;right:8px;bottom:8px;width:72px;height:72px;object-fit:cover;object-position:center 28%;border:3px solid var(--surface);border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+body.home-view .topic:first-child .acharya-photo{width:84px;height:84px}
 body.home-view .topic::after{display:none}
-body.home-view .topic .cap{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;padding:8px 11px;color:var(--fg)}
-body.home-view .topic:first-child .cap{flex:1;padding:0 18px}
-body.home-view .topic .cap .nm{font-family:var(--font-body);font-weight:650;font-size:clamp(1.1rem,5vw,1.45rem);line-height:1.1;letter-spacing:-.025em;text-shadow:none}
-body.home-view .topic:first-child .cap .nm{font-size:clamp(1.5rem,7vw,2rem)}
-body.home-view .topic .cap::after{content:"›";color:#75867b;font-family:Arial,sans-serif;font-size:1.6rem;font-weight:300;line-height:1}
+body.home-view .topic .cap{position:relative;inset:auto;display:flex;align-items:center;min-height:70px;padding:7px 11px;color:var(--fg)}
+body.home-view .topic:first-child .cap{flex:1;padding:0 16px}
+body.home-view .topic .cap .copy{display:block;min-width:0;padding-right:14px}
+body.home-view .topic .cap .nm{display:block;font-family:var(--font-body);font-weight:700;font-size:clamp(1rem,4.4vw,1.25rem);line-height:1.12;letter-spacing:-.025em;text-shadow:none}
+body.home-view .topic:first-child .cap .nm{font-size:clamp(1.3rem,5.5vw,1.7rem)}
+body.home-view .topic .cap .by{display:block;margin-top:5px;color:var(--muted);font-size:.72rem;line-height:1.15;font-weight:600}
+body.home-view .topic .cap::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#75867b;font-family:Arial,sans-serif;font-size:1.6rem;font-weight:300;line-height:1}
 body.home-view .topic:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 body.home-view header{background:var(--surface);backdrop-filter:none}
 body.home-view .hbar{padding-block:13px}
@@ -216,8 +220,8 @@ function renderHome(){
   var h='<div class="topics" aria-label="Choose a topic">';
   CAT.categories.forEach(function(c){
     var m=META[c.key]||{hi:c.key,c:'#888'};
-    h+='<button class="topic" data-key="'+c.key+'" style="--topic:'+m.c+'" aria-label="'+m.en+' videos"><span class="portrait"><img class="organ-photo" src="topics/'+c.key+'-organ.webp" alt=""></span>'
-      +'<span class="cap"><span class="nm">'+m.en+'</span></span></button>';
+    h+='<button class="topic" data-key="'+c.key+'" style="--topic:'+m.c+'" aria-label="'+m.en+' remedies by Acharya Manish Ji"><span class="portrait"><img class="organ-photo" src="topics/'+c.key+'-organ.webp" alt=""><img class="acharya-photo" src="topics/'+c.key+'.webp" alt=""></span>'
+      +'<span class="cap"><span class="copy"><span class="nm">'+m.en+' remedies</span><span class="by">by Acharya Manish Ji</span></span></span></button>';
   });
   h+='</div>';
   app.innerHTML=h;
