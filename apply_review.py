@@ -14,6 +14,7 @@ CATALOG = ROOT / "index.html"
 DASHBOARD = ROOT / "dashboard" / "index.html"
 REVIEWS = json.loads((ROOT / "reviewed_formulas.json").read_text(encoding="utf-8"))["videos"]
 EXTRAS = ROOT / "archive" / "extra_manifest.json"
+NEW_CHANNEL_REMEDIES = ROOT / "new_channel_remedies.json"
 
 
 def get_json(html, tag):
@@ -56,6 +57,17 @@ if EXTRAS.exists():
                 key: extra[key] for key in ("id", "title", "dur", "views", "ts", "url") if key in extra
             })
 
+# Caption-reviewed videos from the related official YouTube channels.
+if NEW_CHANNEL_REMEDIES.exists():
+    new_channel_data = json.loads(NEW_CHANNEL_REMEDIES.read_text(encoding="utf-8"))
+    for extra in new_channel_data["videos"]:
+        category = by_category[extra["category"]]
+        if all(video["id"] != extra["id"] for video in category["videos"]):
+            category["videos"].append({
+                key: extra[key] for key in ("id", "title", "dur", "views", "ts", "channel") if key in extra
+            })
+        REVIEWS[extra["id"]] = {"sec": extra["sec"], "kind": extra["kind"]}
+
 seen = {}
 for category in catalog["categories"]:
     for video in category["videos"]:
@@ -79,6 +91,10 @@ dash["overview"].update({
     "formula_videos": len(formula),
     "with_desc": min(len(seen), dash["overview"].get("with_desc", 0) + max(0, len(seen) - dash["overview"].get("catalog_videos", 0))),
 })
+if NEW_CHANNEL_REMEDIES.exists():
+    dash["overview"]["total_channel"] = catalog["total_channel_videos"] + sum(
+        new_channel_data["source_snapshot_counts"].values()
+    )
 dash["percat"] = [
     {"key": category["key"], "videos": category["count"], "formula": category["formula_count"],
      "treatment": category["count"] - category["formula_count"],

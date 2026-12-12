@@ -1,0 +1,220 @@
+{
+  "reviewed_on": "2026-12-12",
+  "method": "Hindi auto-caption content review. Timestamps index where a preparation or remedy is discussed; they do not validate medical efficacy or safety.",
+  "videos": [
+    {
+      "id": "r0QLOTQ5DVM",
+      "title": "Cleanse Stomach, Liver & Spleen Naturally | Complete Body Detox Formula | Acharya Manish Ji",
+      "category": "liver",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 1154,
+      "views": 4000,
+      "ts": 0,
+      "sec": 196,
+      "kind": "herbal powder"
+    },
+    {
+      "id": "Un8Rs0bTqq4",
+      "title": "बिना सर्जरी, Breast Cancer का इलाज | Breast Cancer Treatment | Juice For Cancer | Acharya Manish Ji",
+      "category": "cancer",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 117,
+      "views": 351,
+      "ts": 0,
+      "sec": 49,
+      "kind": "green juice discussion"
+    },
+    {
+      "id": "NEwze5JBJAA",
+      "title": "Breast Cancer Treatment | Green Juice For Cancer | Breast Cancer Symptoms | Acharya Manish Ji",
+      "category": "cancer",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 197,
+      "views": 529,
+      "ts": 0,
+      "sec": 121,
+      "kind": "green juice discussion"
+    },
+    {
+      "id": "2b-gGHYtVFQ",
+      "title": "Kidney रोग ठीक करने का Best तरीका | Home Remedy For Kidney Problems | Kidney Detox | HiiMS",
+      "category": "kidney",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 112,
+      "views": 571,
+      "ts": 0,
+      "sec": 2,
+      "kind": "herbal decoction"
+    },
+    {
+      "id": "Z4OEcm7jFMM",
+      "title": "Diabetes Control कैसे करें? | Best Home Remedy Juice | Sugar Cotnrol Tips | DIP Diet | HiiMS",
+      "category": "diabetes",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 267,
+      "views": 599,
+      "ts": 0,
+      "sec": 49,
+      "kind": "vegetable juice"
+    },
+    {
+      "id": "GPZ7FyZvWhI",
+      "title": "Breast Cancer बढ़ने का कारण?। Cancer कैसे बनता है?। Treatment For Cancer। Green Juice Benefits",
+      "category": "cancer",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 594,
+      "views": 257,
+      "ts": 0,
+      "sec": 217,
+      "kind": "green juice discussion"
+    },
+    {
+      "id": "qJSulGKGrak",
+      "title": "Cyst और Tumor के लिए Best Green Juice | Ayurvedic Detox Juice। Green Juice Recipe |Acharya Manish Ji",
+      "category": "cancer",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 493,
+      "views": 15000,
+      "ts": 0,
+      "sec": 2,
+      "kind": "green juice"
+    },
+    {
+      "id": "gkKVGCTbXdg",
+      "title": "पीलिया ( Jaundice) में रामबाण घरेलू उपाय I Jaundice Treatment at Home I Avoid These Food I Hiims",
+      "category": "liver",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 190,
+      "views": 2500,
+      "ts": 0,
+      "sec": 28,
+      "kind": "sugarcane juice mixture"
+    },
+    {
+      "id": "jYOxnvzhmYg",
+      "title": "Cholesterol को कम करने के लिए क्या करें | Home Remedies for high cholesterol | Vaidh Navneet",
+      "category": "heart",
+      "channel": "Shuddhi Ayurveda",
+      "dur": 237,
+      "views": 2600,
+      "ts": 0,
+      "sec": 69,
+      "kind": "ginger garlic preparation"
+    },
+    {
+      "id": "NQkCeRL02WE",
+      "title": "Kidney खराब होने के लक्षण | Creatinine कम करने का घरेलू उपाय | Acharya Manish Ji",
+      "category": "kidney",
+      "channel": "HiiMS Official",
+      "dur": 127,
+      "views": 2000,
+      "ts": 0,
+      "sec": 31,
+      "kind": "herbal decoction"
+    },
+    {
+      "id": "Vz6jhX6UQxs",
+      "title": "Natural Cancer Detox | Green Juice Recipe | HiiMS Doctor",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 130,
+      "views": 33000,
+      "ts": 0,
+      "sec": 6,
+      "kind": "green juice demonstration"
+    },
+    {
+      "id": "Rvv0s37MB6g",
+      "title": "ब्रेस्ट कैंसर के लक्षण | स्तन में गांठ | ब्रैस्ट कैंसर का इलाज | Green Juice | Acharya Manish Ji",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 276,
+      "views": 413000,
+      "ts": 0,
+      "sec": 22,
+      "kind": "green juice discussion"
+    },
+    {
+      "id": "i-Qb8Koc3XI",
+      "title": "Stage 4 Breast Cancer Healed Naturally | Green Juice & Diet Benefits | Acharya Manish Ji",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 184,
+      "views": 1300,
+      "ts": 0,
+      "sec": 63,
+      "kind": "green juice discussion"
+    },
+    {
+      "id": "tcaaRr9v3xY",
+      "title": "गांठ/Tumor/रसौली का आयुर्वेदिक समाधान | Cancer Patient Diet Plan | Green Juice & DIP Diet Benefits",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 153,
+      "views": 6200,
+      "ts": 0,
+      "sec": 86,
+      "kind": "green juice discussion"
+    },
+    {
+      "id": "0xzDzS5PgYE",
+      "title": "Cyst/Tumor में रामबाण है ये जूस | Tumor Main Causes & Treatment | Acharya Manish ji | Dr.BRC",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 282,
+      "views": 1400,
+      "ts": 0,
+      "sec": 10,
+      "kind": "green juice"
+    },
+    {
+      "id": "Apwp_3BNZzk",
+      "title": "Green Juice For Tumor | Stage 4 Breast Cancer | Cancer Causes & Treatment। Acharya Manish Ji",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 283,
+      "views": 16000,
+      "ts": 0,
+      "sec": 109,
+      "kind": "green juice"
+    },
+    {
+      "id": "JnnVr6EozfQ",
+      "title": "Cyst/Tumor/Gaanth का इलाज | Tumor का घरेलू उपाय | Ayurvedic Remedy for Tumor | HiiMS",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 255,
+      "views": 1700,
+      "ts": 0,
+      "sec": 13,
+      "kind": "green juice"
+    },
+    {
+      "id": "ql2LxSTBK1Y",
+      "title": "Home Remedies for Cancer | Ganth ka Ayurvedic ilaj | Adv. Ashwini Upadhyay | Acharya Manish ji",
+      "category": "cancer",
+      "channel": "HiiMS Official",
+      "dur": 211,
+      "views": 107000,
+      "ts": 0,
+      "sec": 0,
+      "kind": "green juice"
+    },
+    {
+      "id": "Ru_CPrRApic",
+      "title": "Home Remedies for Fatty Liver & Gallbladder Stone | Acharya Manish Ji",
+      "category": "liver",
+      "channel": "Jeena Sikho Shop",
+      "dur": 279,
+      "views": 622,
+      "ts": 0,
+      "sec": 40,
+      "kind": "olive oil and citrus mixture"
+    }
+  ],
+  "source_snapshot_counts": {
+    "Shuddhi Ayurveda": 1874,
+    "HiiMS Official": 2033,
+    "Jeena Sikho Shop": 208
+  }
+}
