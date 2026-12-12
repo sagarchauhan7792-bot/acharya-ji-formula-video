@@ -1,6 +1,6 @@
 {
   "reviewed_on": "2026-12-12",
-  "method": "Hindi auto-caption content review. Timestamps index where a preparation or remedy is discussed; they do not validate medical efficacy or safety.",
+  "method": "Hindi auto-caption content review of 47 title remedy candidates and a prioritized second pass of 120 other disease titles. Timestamps index preparation or remedy discussion; they do not validate medical efficacy or safety.",
   "videos": [
     {
       "id": "r0QLOTQ5DVM",
@@ -210,6 +210,205 @@
       "ts": 0,
       "sec": 40,
       "kind": "olive oil and citrus mixture"
+    },
+    {
+      "id": "XfbDqhCqnEQ",
+      "title": "Liver और kidney को Detox करने  नेचुरल तरीका | Detox Kidney and Liver naturally | Shuddhi Ayurveda",
+      "category": "kidney",
+      "categories": [
+        "kidney",
+        "liver"
+      ],
+      "channel": "Shuddhi Ayurveda",
+      "dur": 214,
+      "views": 3613,
+      "ts": 0,
+      "sec": 61,
+      "kind": "lemon ginger drink"
+    },
+    {
+      "id": "xoT-Gb85AH0",
+      "title": "Cholesterol कैसे कम करें? | Heart Blockage का आयुर्वेदिक उपाय | Acharya Manish Ji",
+      "category": "heart",
+      "categories": [
+        "heart"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 65,
+      "views": 1486,
+      "ts": 0,
+      "sec": 8,
+      "kind": "herbal powder"
+    },
+    {
+      "id": "6IhAoFvvsdQ",
+      "title": "आपकी रसोई में ही छिपा है डायबिटीज और बी.पी को ठीक करने का उपाय |",
+      "category": "diabetes",
+      "categories": [
+        "diabetes",
+        "heart"
+      ],
+      "channel": "Shuddhi Ayurveda",
+      "dur": 265,
+      "views": 3419,
+      "ts": 0,
+      "sec": 119,
+      "kind": "green leaf juice"
+    },
+    {
+      "id": "bKYujeoXvyk",
+      "title": "Liver Fatty होने पर करें ये तरीका Follow | Liver Detox Naturally | Acharya Manish Ji",
+      "category": "liver",
+      "categories": [
+        "liver"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 315,
+      "views": 9722,
+      "ts": 0,
+      "sec": 80,
+      "kind": "green leaf juice"
+    },
+    {
+      "id": "uxJYNuEEKh0",
+      "title": "गांठ व रसौली में आराम पाने का Natural उपाय I Best Ayurvedic Juice I Lump, Rasoli & Tumour",
+      "category": "cancer",
+      "categories": [
+        "cancer"
+      ],
+      "channel": "Shuddhi Ayurveda",
+      "dur": 165,
+      "views": 3303,
+      "ts": 0,
+      "sec": 33,
+      "kind": "green juice"
+    },
+    {
+      "id": "1BY218dDORE",
+      "title": "Heart व BP Problems में आराम पाने का तरीका | Panchakarma Benefits | पंचकर्म के फायदे | HiiMS",
+      "category": "heart",
+      "categories": [
+        "heart"
+      ],
+      "channel": "Shuddhi Ayurveda",
+      "dur": 155,
+      "views": 4425,
+      "ts": 0,
+      "sec": 11,
+      "kind": "green leaf juice"
+    },
+    {
+      "id": "fVrMhEyGA7Q",
+      "title": "घर बेठे कैसे कम करें High BP 🤔| High BP के लिए आयुर्वेदिक उपाय | Acharya Manish Ji",
+      "category": "heart",
+      "categories": [
+        "heart"
+      ],
+      "channel": "Jeena Sikho Shop",
+      "dur": 133,
+      "views": 1640,
+      "ts": 0,
+      "sec": 31,
+      "kind": "herbal mixture"
+    },
+    {
+      "id": "_k9LH9hQu6k",
+      "title": "Ayurvedic Remedies/Treatment | Cancer Detox Therapy | Rajiv Dixit Health Tips | Hiims Hospital",
+      "category": "cancer",
+      "categories": [
+        "cancer"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 414,
+      "views": 94855,
+      "ts": 0,
+      "sec": 44,
+      "kind": "herbal paste discussion"
+    },
+    {
+      "id": "blDliuKBapU",
+      "title": "Cholesterol को कैसे कम करें | Ayurvedic Remedies for Cholesterol | Vaidh Navneet | Shuddhi Ayurveda",
+      "category": "heart",
+      "categories": [
+        "heart"
+      ],
+      "channel": "Shuddhi Ayurveda",
+      "dur": 229,
+      "views": 994,
+      "ts": 0,
+      "sec": 40,
+      "kind": "garlic preparation"
+    },
+    {
+      "id": "gy-SNW-ugUA",
+      "title": "How to remove kidney stone Naturally | Ayurvedic remedies to remove kidney stone | Acharya Manish ji",
+      "category": "kidney",
+      "categories": [
+        "kidney"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 464,
+      "views": 23981,
+      "ts": 0,
+      "sec": 39,
+      "kind": "herbal decoction discussion"
+    },
+    {
+      "id": "UF8DGcH8wKY",
+      "title": "How to keep your kidney healthy ? | Ayurvedic Kadha | Acharya Manish ji | Hiims Hospital",
+      "category": "kidney",
+      "categories": [
+        "kidney"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 215,
+      "views": 19112,
+      "ts": 0,
+      "sec": 54,
+      "kind": "herbal decoction discussion"
+    },
+    {
+      "id": "vsa1QgFc0M8",
+      "title": "How to keep your Heart healthy ? | Ayurvedic Kadha | Acharya Manish ji | Hiims Hospital",
+      "category": "heart",
+      "categories": [
+        "heart"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 624,
+      "views": 32259,
+      "ts": 0,
+      "sec": 363,
+      "kind": "herbal decoction discussion"
+    },
+    {
+      "id": "PU9_l9DNmV8",
+      "title": "High BP, Diabetes & Thyroid के रोगी यह अपनाएं | Sugar Control | High BP Remedy | Thyroid Treatment",
+      "category": "diabetes",
+      "categories": [
+        "diabetes",
+        "heart"
+      ],
+      "channel": "Shuddhi Ayurveda",
+      "dur": 909,
+      "views": 2175,
+      "ts": 0,
+      "sec": 609,
+      "kind": "leaf chutney"
+    },
+    {
+      "id": "sJ1IGldf2Hg",
+      "title": "पीलिया को कैसे ठीक करें? | Natural Juice Remedy For Jaundice | Acharya Manish ji",
+      "category": "liver",
+      "categories": [
+        "liver"
+      ],
+      "channel": "HiiMS Official",
+      "dur": 163,
+      "views": 2571,
+      "ts": 0,
+      "sec": 27,
+      "kind": "sugarcane juice mixture"
     }
   ],
   "source_snapshot_counts": {

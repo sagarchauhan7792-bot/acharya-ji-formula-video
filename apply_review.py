@@ -61,11 +61,12 @@ if EXTRAS.exists():
 if NEW_CHANNEL_REMEDIES.exists():
     new_channel_data = json.loads(NEW_CHANNEL_REMEDIES.read_text(encoding="utf-8"))
     for extra in new_channel_data["videos"]:
-        category = by_category[extra["category"]]
-        if all(video["id"] != extra["id"] for video in category["videos"]):
-            category["videos"].append({
-                key: extra[key] for key in ("id", "title", "dur", "views", "ts", "channel") if key in extra
-            })
+        for category_key in extra.get("categories") or [extra["category"]]:
+            category = by_category[category_key]
+            if all(video["id"] != extra["id"] for video in category["videos"]):
+                category["videos"].append({
+                    key: extra[key] for key in ("id", "title", "dur", "views", "ts", "channel") if key in extra
+                })
         REVIEWS[extra["id"]] = {"sec": extra["sec"], "kind": extra["kind"]}
 
 seen = {}
