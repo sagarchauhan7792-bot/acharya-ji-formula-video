@@ -43,6 +43,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 .btitle span{display:none}
 .iconbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);display:grid;place-items:center;cursor:pointer;flex:none}
 .iconbtn:active{transform:scale(.94)}
+.qr-trigger{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);display:grid;place-items:center;flex:none;text-decoration:none;font:750 .73rem/1 var(--font-body)}
+.qr-trigger:hover,.qr-trigger:focus-visible{border-color:var(--accent);color:var(--accent)}
 .back{display:none}
 .searchrow{padding-bottom:10px}
 .searchrow[hidden]{display:none}
@@ -160,6 +162,7 @@ body{margin:0}
     <button class="iconbtn back" id="backBtn" aria-label="Back to topics">&#8592;</button>
     <img class="brand-avatar" src="brand-acharya.webp" alt="Acharya Manish Ji">
     <span class="btitle"><b id="topTitle">Acharya Manish Ji</b><span id="topSub"></span></span>
+    <a class="qr-trigger" href="qr/" aria-label="Show QR code for this video library" title="Show QR code">QR</a>
     <details class="social-menu"><summary>Follow</summary><nav class="social-panel" aria-label="Official links">
       <a href="https://www.youtube.com/@acharyamanishji" target="_blank" rel="noopener">YouTube ↗</a>
       <a href="https://www.instagram.com/acharyamanishji/" target="_blank" rel="noopener">Instagram ↗</a>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f3">
+<title>Scan to Watch | Acharya Manish Ji</title>
+<style>
+:root{font-family:system-ui,"Segoe UI",sans-serif;color:#17271e;background:#f3f6f3}
+*{box-sizing:border-box}
+body{min-height:100dvh;margin:0;display:grid;place-items:center;padding:20px}
+main{width:min(100%,620px);text-align:center}
+.mark{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:24px}
+.mark img{width:45px;height:45px;object-fit:cover;object-position:center 28%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 8px #17271e22}
+.mark strong{font-size:1rem;letter-spacing:-.02em}
+h1{font-size:clamp(1.75rem,6vw,3rem);line-height:1.07;letter-spacing:-.045em;margin:0 0 11px}
+.sub{color:#586b5f;font-size:clamp(.95rem,2.8vw,1.12rem);margin:0 0 25px}
+.code{display:inline-block;background:#fff;padding:clamp(12px,3vw,21px);border:1px solid #dce5dd;border-radius:20px;box-shadow:0 8px 32px #17271e14}
+.code img{display:block;width:min(72vw,400px);height:auto;image-rendering:pixelated}
+.instruction{font-size:1.1rem;font-weight:700;margin:22px 0 5px}
+.address{color:#586b5f;font-size:.78rem;word-break:break-all;margin:0 0 26px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.actions a{padding:11px 17px;border-radius:999px;border:1px solid #c9d8cd;color:#116b50;background:#fff;font-size:.87rem;font-weight:650;text-decoration:none}
+.actions a:first-child{background:#116b50;color:#fff;border-color:#116b50}
+.actions a:hover,.actions a:focus-visible{box-shadow:0 0 0 3px #52b89055}
+@media(max-height:680px){body{padding:12px}.mark{margin-bottom:12px}.sub{margin-bottom:13px}.code img{width:min(59vh,72vw,340px)}.instruction{margin-top:12px}.address{margin-bottom:14px}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0}.actions{display:none}.code{box-shadow:none}.code img{width:125mm}.mark{margin-bottom:18mm}.sub{margin-bottom:12mm}.address{margin-top:9mm}}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark"><img src="../brand-acharya.webp" alt=""><strong>Acharya Manish Ji</strong></div>
+  <h1>Explore videos by topic</h1>
+  <p class="sub">Kidney · Liver · Cancer · Diabetes · Heart</p>
+  <div class="code"><img src="catalog.svg" alt="QR code opening the Acharya Manish Ji video library"></div>
+  <p class="instruction">Scan with your phone camera</p>
+  <p class="address">sagarchauhan7792-bot.github.io/acharya-ji-formula-video/</p>
+  <nav class="actions" aria-label="QR actions">
+    <a href="../">Open video library</a>
+    <a href="catalog.png" download="acharya-manish-ji-videos-qr.png">Download PNG</a>
+    <a href="catalog.svg" download="acharya-manish-ji-videos-qr.svg">Download SVG</a>
+  </nav>
+</main>
+</body>
+</html>
